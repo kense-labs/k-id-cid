@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `db48d83845fa745ecf220921c66e89697ee8015b`，工具 `k v0.4.1-65-gaa152f5 (runtime ad0b647c1a57)`
+- 实现提交 `db48d83845fa745ecf220921c66e89697ee8015b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为[CIDv1](https://github.com/multiformats/cid) 原始内容编码、解码及内容核对。仅支持 [raw 与 SHA2-256](https://github.com/multiformats/multicodec/blob/master/table.csv) 和无填充小写 Base32，拒绝非零尾位。采用 K 实现的 SHA-256，不覆盖其他编解码器、CIDv0 或密码学性质。
 - [独立判据及枚举](model.k) 生成 85 个观察值，期望为真的有 17 个，为假的有 68 个。
 - 输入边界为17 个内容长度含摘要分块边界，按 Python hashlib 与 base64 离线常量核对文本，交叉测试前缀、字母表、版本与尾位损坏。端到端另测空数据、二进制、内容不符、无效编解码器和失败保留。
