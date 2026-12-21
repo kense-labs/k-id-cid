@@ -2,7 +2,7 @@
 
 [English](README.md) | 简体中文
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![K >= 0.8.5](https://img.shields.io/badge/K-%3E%3D0.8.5-0f766e.svg)](https://github.com/kense-labs/klang) [![版本](https://img.shields.io/badge/version-v0.2.2-1d4ed8.svg)](CHANGELOG.md) [![端到端覆盖率](https://img.shields.io/badge/E2E%20Coverage-100.00%25-16a34a.svg)](tests/e2e.k) [![形式化验证](https://img.shields.io/badge/TLC%201.7.4-PASS%20x2-16a34a.svg)](verification/README.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![K >= 0.8.5](https://img.shields.io/badge/K-%3E%3D0.8.5-0f766e.svg)](https://github.com/kense-labs/klang) [![版本](https://img.shields.io/badge/version-v0.3.0-1d4ed8.svg)](CHANGELOG.md) [![端到端覆盖率](https://img.shields.io/badge/E2E%20Coverage-100.00%25-16a34a.svg)](tests/e2e.k) [![形式化验证](https://img.shields.io/badge/TLC%201.7.4-PASS%20x2-16a34a.svg)](verification/README.md)
 
 **K0189** · K 语言 **内容寻址标识** 纯 K 库（所属领域：基础库 / 标识与随机），隶属 [Kense K 语言生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)。
 
@@ -21,7 +21,7 @@
 通过最新版 K 语言包管理器（`k >= 0.8.5`）按 SemVer 语义化版本范围安装：
 
 ```sh
-k add kense-labs/k-id-cid --version "^0.2.2"
+k add kense-labs/k-id-cid --version "^0.3.0"
 k lock
 k audit
 ```
@@ -31,6 +31,13 @@ k audit
 ```k
 import id_cid;
 ```
+
+公开接口（v0.3.0）：
+
+- `content_id(data, codec, out)` / `from_digest(digest, codec, out)`：由内容或已算好的 32 字节 SHA2-256 摘要生成 CIDv1 文本（`codec` 须为 `85`，即 raw）。
+- `decode(src, out)` / `to_bytes(src, out)` / `from_bytes(raw, out)`：在 59 字符 Base32 文本、32 字节摘要与 36 字节二进制 CID 之间转换。
+- `is_valid(src)` / `codec_of(src)`：校验 CID 文本并读取内容编解码器（无效时返回 `-1`）。
+- `verify_content(src, data)` / `cid_diagnostic(rc)`：按 CID 核对内容并解释返回码。
 
 完整的可运行端到端调用示例（含正常流程、错误诊断与隔离重放）请参见 [`tests/e2e.k`](tests/e2e.k)。
 

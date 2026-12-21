@@ -2,7 +2,7 @@
 
 English | [简体中文](README.zh-CN.md)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![K >= 0.8.5](https://img.shields.io/badge/K-%3E%3D0.8.5-0f766e.svg)](https://github.com/kense-labs/klang) [![Version](https://img.shields.io/badge/version-v0.2.2-1d4ed8.svg)](CHANGELOG.md) [![E2E Coverage](https://img.shields.io/badge/E2E%20Coverage-100.00%25-16a34a.svg)](tests/e2e.k) [![TLC Verified](https://img.shields.io/badge/TLC%201.7.4-PASS%20x2-16a34a.svg)](verification/README.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![K >= 0.8.5](https://img.shields.io/badge/K-%3E%3D0.8.5-0f766e.svg)](https://github.com/kense-labs/klang) [![Version](https://img.shields.io/badge/version-v0.3.0-1d4ed8.svg)](CHANGELOG.md) [![E2E Coverage](https://img.shields.io/badge/E2E%20Coverage-100.00%25-16a34a.svg)](tests/e2e.k) [![TLC Verified](https://img.shields.io/badge/TLC%201.7.4-PASS%20x2-16a34a.svg)](verification/README.md)
 
 **K0189** · Pure-K **内容寻址标识** library (`基础库 / 标识与随机`) for the [Kense K Language Ecosystem](https://github.com/kense-labs/kense/tree/main/ecosystem).
 
@@ -21,7 +21,7 @@ English | [简体中文](README.zh-CN.md)
 Install via the K package manager (`k >= 0.8.5`) with SemVer range resolution:
 
 ```sh
-k add kense-labs/k-id-cid --version "^0.2.2"
+k add kense-labs/k-id-cid --version "^0.3.0"
 k lock
 k audit
 ```
@@ -31,6 +31,13 @@ Import the root module in your K source file:
 ```k
 import id_cid;
 ```
+
+Public API (v0.3.0):
+
+- `content_id(data, codec, out)` / `from_digest(digest, codec, out)`: build the CIDv1 text from content or from a precomputed 32-byte SHA2-256 digest (`codec` must be `85`, raw).
+- `decode(src, out)` / `to_bytes(src, out)` / `from_bytes(raw, out)`: convert between the 59-character Base32 text, the 32-byte digest, and the 36-byte binary CID.
+- `is_valid(src)` / `codec_of(src)`: validate a CID text and read its content codec (`-1` when invalid).
+- `verify_content(src, data)` / `cid_diagnostic(rc)`: check content against a CID and describe return codes.
 
 See [`tests/e2e.k`](tests/e2e.k) for complete runnable end-to-end examples covering normal flows, error diagnostics, and isolated replay.
 

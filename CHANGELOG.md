@@ -2,6 +2,15 @@
 
 All notable changes to `k-id-cid` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- Added `from_digest`, `to_bytes`, `from_bytes`, `is_valid`, and `codec_of` public APIs.
+
+### Changed
+- Rewrote one-shot SHA-256 with a fully unrolled compression function and stack-buffer tail padding.
+- Base32 encoding and decoding now process 5-byte / 8-character groups with a single validity check.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
