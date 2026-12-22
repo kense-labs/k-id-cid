@@ -1,6 +1,6 @@
 namespace id_cid;
 import std;
-import .internal.digest_sha2;
+import digest_sha2;
 
 const CODEC_RAW: i64 = 85;
 let ALPH: u8[32] = [

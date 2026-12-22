@@ -6,7 +6,9 @@ package {
     description = "K0189 K 内容寻址标识 (基础库 / 标识与随机)"
 }
 toolchain { version = ">=0.8.5" }
-dependencies {}
+dependencies {
+    digest_sha2 = { git = "kense-labs/k-digest-sha2" ref = "main" }
+}
 dev_dependencies {}
 build { entry = "id_cid.k" output = "build" }
 test { directory = "tests" }
